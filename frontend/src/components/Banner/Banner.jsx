@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
-import { FaSearch, FaDownload, FaPlay, FaTimes } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
+import { FaSearch, FaDownload } from 'react-icons/fa';
 import { bannerAssets } from '../../assets/dummydata';
 import "../../index.css";
 
 const Banner = () => {
-  const [showVideo, setShowVideo] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const navigate = useNavigate();
 
-  const { bannerImage, orbitImages, video } = bannerAssets;
+  const { bannerImage, orbitImages } = bannerAssets;
 
   const handleSearch = (e) => {
     e.preventDefault();
-    console.log('Searching for:', searchQuery);
+    const query = searchQuery.trim();
+    navigate(query ? `/menu?search=${encodeURIComponent(query)}` : '/menu');
   };
 
   return (
@@ -30,7 +32,7 @@ const Banner = () => {
             </h1>
 
             <p className="text-lg md:text-lg lg:text-xl font-playfair italic sm:text-xl text-amber-100 max-w-xl opacity-90 mx-auto md:mx-0">
-              Best cooks and best delivery guys all at your service. Hot tasty food will reach you in 60 minutes.
+              Best cooks and best delivery guys all at your service. Hot tasty food will reach you in 30 minutes.
             </p>
 
             <form onSubmit={handleSearch} className="relative max-w-2xl mx-auto md:mx-0 group">

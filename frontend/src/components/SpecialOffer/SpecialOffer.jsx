@@ -22,7 +22,42 @@ const SpecialOffer = () => {
       .catch(err => console.error(err));
   }, []);
 
-  const displayList = Array.isArray(items) ? items.slice(0, showAll ? 8 : 4) : [];
+  // Curate Today's Special Offers featuring the famous Indian dishes prominently
+  const famousItems = React.useMemo(() => {
+    if (!Array.isArray(items) || items.length === 0) return [];
+
+    // Prioritize the famous Indian dishes
+    const featuredIndianNames = ['Biryani', 'ButterChicken', 'DalMakhani', 'CholeBhature'];
+
+    const selected = [];
+
+    // Pass 1: add the featured Indian dishes
+    for (const name of featuredIndianNames) {
+      const match = items.find(i => i.name === name);
+      if (match && !selected.some(s => s._id === match._id)) {
+        selected.push(match);
+      }
+    }
+
+    // Also include any other top Indian dishes if available
+    const indianDishes = items.filter(i => i.category === 'Indian' && !selected.some(s => s._id === i._id));
+    indianDishes.sort((a, b) => (b.hearts || 0) - (a.hearts || 0));
+    for (const item of indianDishes) {
+      selected.push(item);
+    }
+
+    // Pass 2: sort remaining items by rating & hearts for "Show More"
+    const otherItems = items.filter(i => !selected.some(s => s._id === i._id));
+    otherItems.sort((a, b) => {
+      const ratingDiff = (b.rating || 0) - (a.rating || 0);
+      if (ratingDiff !== 0) return ratingDiff;
+      return (b.hearts || 0) - (a.hearts || 0);
+    });
+
+    return [...selected, ...otherItems];
+  }, [items]);
+
+  const displayList = famousItems.slice(0, showAll ? 8 : 4);
 
   return (
     <div className="bg-gradient-to-b from-[#1a1212] to-[#2a1e1e] text-white py-16 px-4 font-['Poppins']">

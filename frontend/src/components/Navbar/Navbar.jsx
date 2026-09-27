@@ -8,7 +8,8 @@ import {
   FiShoppingCart,
   FiLogOut,
   FiKey,
-  FiPackage
+  FiPackage,
+  FiCalendar
 } from 'react-icons/fi';
 import { GiChefToque, GiForkKnifeSpoon } from 'react-icons/gi';
 import Login from '../Login/Login';
@@ -21,13 +22,13 @@ const Navbar = () => {
   const navigate = useNavigate();
 
   const [isAuthenticated, setIsAuthenticated] = useState(
-    Boolean(localStorage.getItem('loginData'))
+    Boolean(localStorage.getItem('authToken'))
   );
   const [showLoginModal, setShowLoginModal] = useState(false);
 
   useEffect(() => {
     setShowLoginModal(location.pathname === '/login');
-    setIsAuthenticated(Boolean(localStorage.getItem('loginData')));
+    setIsAuthenticated(Boolean(localStorage.getItem('authToken')));
   }, [location.pathname]);
 
   const navLinks = [
@@ -35,12 +36,15 @@ const Navbar = () => {
     { name: 'Menu', href: '/menu', icon: <FiBook /> },
     { name: 'About', href: '/about', icon: <FiStar /> },
     { name: 'Contact', href: '/contact', icon: <FiPhone /> },
+    { name: 'Book a Table', href: '/book-table', icon: <FiCalendar /> },
     ...(isAuthenticated ? [
-      { name: 'My Orders', href: '/myorder', icon: <FiPackage /> }
+      { name: 'My Orders', href: '/myorder', icon: <FiPackage /> },
+      { name: 'My Bookings', href: '/my-bookings', icon: <FiCalendar /> }
     ] : [])
   ];
 
-  const handleLoginSuccess = () => {
+  const handleLoginSuccess = (token) => {
+    if (token) localStorage.setItem('authToken', token);
     localStorage.setItem('loginData', JSON.stringify({ loggedIn: true }));
     setIsAuthenticated(true);
     navigate('/');
@@ -48,6 +52,8 @@ const Navbar = () => {
 
   const handleLogout = () => {
     localStorage.removeItem('loginData');
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('user');
     setIsAuthenticated(false);
   };
 
@@ -55,7 +61,7 @@ const Navbar = () => {
     return isAuthenticated ? (
       <button
         onClick={handleLogout}
-        className="px-3 lg:px-4 py-1.5 lg:py-2 bg-gradient-to-br from-amber-500 to-amber-700 text-[#2D1B0E] 
+        className="shrink-0 whitespace-nowrap px-3 xl:px-4 py-1.5 xl:py-2 bg-gradient-to-br from-amber-500 to-amber-700 text-[#2D1B0E] 
           rounded-2xl font-bold hover:shadow-lg hover:shadow-amber-600/40 transition-all 
           border-2 border-amber-600/20 flex items-center space-x-2 shadow-md shadow-amber-900/20 text-sm"
       >
@@ -65,7 +71,7 @@ const Navbar = () => {
     ) : (
       <button
         onClick={() => navigate('/login')}
-        className="px-3 lg:px-4 py-1.5 lg:py-2 bg-gradient-to-br from-amber-400 to-amber-600 text-[#2D1B0E] 
+        className="shrink-0 whitespace-nowrap px-3 xl:px-4 py-1.5 xl:py-2 bg-gradient-to-br from-amber-400 to-amber-600 text-[#2D1B0E] 
           rounded-2xl font-bold hover:shadow-lg hover:shadow-amber-500/40 transition-all 
           border-2 border-amber-500/20 flex items-center space-x-2 shadow-md shadow-amber-900/20 text-sm"
       >
@@ -108,15 +114,15 @@ const Navbar = () => {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 relative">
-        <div className="flex justify-between items-center h-16 lg:h-20">
+      <div className="mx-auto max-w-[1600px] px-4 xl:px-6 relative">
+        <div className="flex justify-between items-center h-16 xl:h-[72px] gap-4">
           {/* Logo Section */}
-          <div className="flex-shrink-0 flex items-center space-x-2 group">
-            <GiChefToque className="text-2xl md:text-3xl lg:text-4xl text-amber-500 transition-all group-hover:rotate-12" />
-            <div className="flex flex-col ml-1 md:ml-2">
+          <div className="flex shrink-0 items-center space-x-2 group">
+            <GiChefToque className="text-2xl md:text-3xl xl:text-[34px] text-amber-500 transition-all group-hover:rotate-12" />
+            <div className="flex flex-col ml-1">
               <NavLink
                 to="/"
-                className="text-lg md:text-xl lg:text-2xl xl:text-3xl bg-gradient-to-r from-amber-400 to-amber-600 bg-clip-text text-transparent font-monsieur tracking-wider whitespace-nowrap"
+                className="text-xl md:text-2xl xl:text-[28px] bg-gradient-to-r from-amber-400 to-amber-600 bg-clip-text text-transparent font-monsieur tracking-wider whitespace-nowrap"
               >
                 Foodie-Frenzy
               </NavLink>
@@ -125,13 +131,13 @@ const Navbar = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-2 xl:space-x-4 flex-1 justify-end">
+          <div className="hidden xl:flex min-w-0 flex-1 items-center justify-end gap-2 2xl:gap-3">
             {navLinks.map((link) => (
               <NavLink
                 key={link.name}
                 to={link.href}
                 className={({ isActive }) =>
-                  `px-2 xl:px-4 py-2 flex items-center space-x-2 rounded-3xl border-2 transition-colors text-sm xl:text-base
+                  `shrink-0 whitespace-nowrap px-2.5 2xl:px-3.5 py-2 flex items-center gap-1.5 2xl:gap-2 rounded-3xl border-2 transition-colors text-sm 2xl:text-base
                   ${isActive ? 'bg-amber-900/20 border-amber-600/50' : 'border-transparent hover:border-amber-600/50'}`
                 }
               >
@@ -139,10 +145,10 @@ const Navbar = () => {
                 <span className="text-amber-100">{link.name}</span>
               </NavLink>
             ))}
-            <div className="flex items-center space-x-2 xl:space-x-4 ml-2 xl:ml-4">
+            <div className="ml-2 flex shrink-0 items-center gap-3 border-l border-amber-700/30 pl-3 2xl:ml-3 2xl:pl-4">
               <NavLink
                 to="/cart"
-                className="p-2 relative text-amber-100 hover:text-amber-300 transition-colors"
+                className="relative shrink-0 p-2 text-amber-100 hover:text-amber-300 transition-colors"
               >
                 <FiShoppingCart className="text-lg xl:text-xl" />
                 {totalItems > 0 && (
@@ -156,7 +162,7 @@ const Navbar = () => {
           </div>
 
           {/* Hamburger Menu Button */}
-          <div className="lg:hidden flex items-center">
+          <div className="xl:hidden flex items-center">
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="text-amber-500 hover:text-amber-300 p-2 rounded-xl border-2 border-amber-900/30 transition-colors"
@@ -173,7 +179,7 @@ const Navbar = () => {
 
       {/* Mobile/Tablet Menu */}
       {isOpen && (
-        <div className="lg:hidden bg-[#2D1B0E] border-t-4 border-amber-900/40">
+        <div className="xl:hidden bg-[#2D1B0E] border-t-4 border-amber-900/40">
           <div className="px-4 py-4 space-y-3">
             {navLinks.map((link) => (
               <NavLink

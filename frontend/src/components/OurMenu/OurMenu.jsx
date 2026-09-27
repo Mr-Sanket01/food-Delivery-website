@@ -1,17 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { useSearchParams } from 'react-router-dom';
 import { useCart } from '../../CartContext/CartContext';
-import { FaMinus, FaPlus } from 'react-icons/fa';
+import { FaMinus, FaPlus, FaSearch, FaTimes } from 'react-icons/fa';
 import './Om.css';
 
-const categories = ['Breakfast', 'Lunch', 'Dinner', 'Mexican', 'Italian', 'Desserts', 'Drinks'];
+const categories = ['Breakfast', 'Lunch', 'Dinner', 'Indian', 'Mexican', 'Italian', 'Desserts', 'Drinks'];
 
 const OurMenu = () => {
   const [activeCategory, setActiveCategory] = useState(categories[0]);
   const [menuData, setMenuData] = useState({});
+  const [searchParams, setSearchParams] = useSearchParams();
   const { cartItems: rawCart, addToCart, updateQuantity, removeFromCart } = useCart();
 
   const cartItems = rawCart.filter(ci => ci.item);
+  const searchTerm = (searchParams.get('search') || '').trim();
 
   useEffect(() => {
     const fetchMenu = async () => {
@@ -33,10 +36,15 @@ const OurMenu = () => {
 
   // helper: find cart entry by product ID
   const getCartEntry = id => cartItems.find(ci => ci.item?._id === id);
-  const getQuantity  = id => getCartEntry(id)?.quantity ?? 0;
+  const allItems = Object.values(menuData).flat();
+  const displayItems = searchTerm
+    ? allItems.filter((item) => {
+      const searchableText = `${item.name || ''} ${item.description || ''} ${item.category || ''}`.toLowerCase();
+      return searchableText.includes(searchTerm.toLowerCase());
+    })
+    : (menuData[activeCategory] ?? []);
 
-  // items to display in active category
-  const displayItems = (menuData[activeCategory] ?? []).slice(0, 12);
+  const clearSearch = () => setSearchParams({});
 
   return (
     <div className="bg-gradient-to-br from-[#1a120b] via-[#2a1e14] to-[#3e2b1d] min-h-screen py-16 px-4 sm:px-6 lg:px-8">
@@ -44,15 +52,24 @@ const OurMenu = () => {
         {/* Title */}
         <h2 className="text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-amber-200 via-amber-300 to-amber-200">
           <span className="font-dancingscript block text-5xl sm:text-6xl md:text-7xl mb-2">
-            Our Exquisite Menu
+            {searchTerm ? 'Search Results' : 'Our Exquisite Menu'}
           </span>
           <span className="block text-xl sm:text-2xl md:text-3xl font-cinzel mt-4 text-amber-100/80">
-            A Symphony of Flavors
+            {searchTerm ? `Showing dishes for “${searchTerm}”` : 'A Symphony of Flavors'}
           </span>
         </h2>
 
         {/* Category Tabs */}
-        <div className="flex flex-wrap justify-center gap-4 mb-16">
+        {searchTerm ? (
+          <div className="mb-12 flex flex-wrap items-center justify-center gap-4">
+            <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-900/30 px-5 py-2 text-amber-100/80">
+              <FaSearch className="text-amber-400" /> {displayItems.length} {displayItems.length === 1 ? 'dish' : 'dishes'} found
+            </span>
+            <button onClick={clearSearch} className="inline-flex items-center gap-2 rounded-full border border-amber-400/50 px-5 py-2 font-cinzel text-sm text-amber-200 transition hover:bg-amber-400/10">
+              <FaTimes /> Clear search
+            </button>
+          </div>
+        ) : <div className="flex flex-wrap justify-center gap-4 mb-16">
           {categories.map(cat => (
             <button
               key={cat}
@@ -66,7 +83,7 @@ const OurMenu = () => {
               {cat}
             </button>
           ))}
-        </div>
+        </div>}
 
         {/* Menu Grid */}
         <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
@@ -143,6 +160,15 @@ const OurMenu = () => {
             );
           })}
         </div>
+
+        {searchTerm && displayItems.length === 0 && (
+          <div className="rounded-2xl border border-amber-500/20 bg-amber-900/20 px-6 py-16 text-center">
+            <FaSearch className="mx-auto mb-4 text-4xl text-amber-400/70" />
+            <h3 className="text-2xl font-semibold text-amber-100">No dishes found</h3>
+            <p className="mt-2 text-amber-100/65">Try searching by dish name, category, or an ingredient.</p>
+            <button onClick={clearSearch} className="mt-6 rounded-full border border-amber-400/50 px-5 py-2 text-amber-200 transition hover:bg-amber-400/10">View full menu</button>
+          </div>
+        )}
       </div>
     </div>
   );

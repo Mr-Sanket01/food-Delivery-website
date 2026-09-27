@@ -5,7 +5,7 @@ import { useCart } from '../../CartContext/CartContext';
 import { FaMinus, FaPlus } from 'react-icons/fa';
 import './Omh.css';
 
-const categories = ['Breakfast', 'Lunch', 'Dinner', 'Mexican', 'Italian', 'Desserts', 'Drinks'];
+const categories = ['Breakfast', 'Lunch', 'Dinner', 'Indian', 'Mexican', 'Italian', 'Desserts', 'Drinks'];
 
 const OurMenuHome = () => {
   const [activeCategory, setActiveCategory] = useState(categories[0]);

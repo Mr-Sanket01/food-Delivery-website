@@ -17,7 +17,7 @@ const AboutHome = () => (
       <div className="w-full order-1 lg:order-2 space-y-8 sm:space-y-12 relative">
         <div className="space-y-4 sm:space-y-8 px-4 sm:px-0">
           <h2 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-bold leading-tight">
-            <span className="font-cursive text-4xl sm:text-5xl md:text-6xl bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
+            <span className="font-cursive Display text-4xl sm:text-5xl md:text-6xl bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
               Epicurean Elegance
             </span>
             <br />
@@ -36,7 +36,7 @@ const AboutHome = () => (
                 <item.icon className="text-2xl sm:text-3xl text-white" />
               </div>
               <div className="text-center">
-                <h3 className="text-xl sm:text-2xl font-bold font-cursive">{item.title}</h3>
+                <h3 className="text-xl sm:text-2xl font-Playfair Display">{item.title}</h3>
                 <p className="opacity-80 text-sm sm:text-base">{item.text}</p>
               </div>
             </div>
@@ -46,14 +46,14 @@ const AboutHome = () => (
           <Link to="/about" className="px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-amber-500 to-orange-600 rounded-xl font-bold hover:scale-[1.02] transition-transform duration-300 flex items-center gap-2 sm:gap-3 shadow-xl hover:shadow-amber-500/20 group relative overflow-hidden">
             <span className="absolute inset-0 bg-gradient-to-r from-amber-600/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
             <FaInfoCircle className="text-lg sm:text-xl animate-pulse" />
-            <span className="font-cursive text-lg sm:text-xl">Unveil Our Legacy</span>
+            <span className="font-Playfair Display text-lg sm:text-xl">Unveil Our Legacy</span>
           </Link>
         </div>
       </div>
       <div className="w-full order-2 lg:order-1 md:max-w-md lg:max-w-none lg:w-7/12 mt-12 mb-10 lg:mb-0 relative group transform hover:scale-[1.01] transition-all duration-500">
         <div className="relative rounded-[4rem] overflow-hidden border-4 border-amber-900/30 hover:border-amber-600/40 transition-all duration-500 shadow-2xl shadow-black/50">
           <div className="absolute inset-0 bg-gradient-to-br from-amber-400/15 via-transparent to-amber-600/10 mix-blend-soft-light"></div>
-          <img src={AboutImage} alt="Restaurant" className="w-full h-auto object-cover aspect-[3/4] transform -rotate-1 hover:rotate-0 transition-all duration-500" />
+          <img src={AboutImage} alt="Restaurant" className="w-full h-auto object-cover object-top aspect-[3/4] transform -rotate-1 hover:rotate-0 transition-all duration-500" />
           <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 w-4/5 h-16 bg-amber-900/30 blur-3xl z-0"></div>
         </div>
         <div className="absolute -top-6 -right-6 w-24 h-24 bg-amber-500/10 rounded-full blur-xl"></div>

@@ -11,6 +11,8 @@ import PrivateRoute from './components/PrivateRoute/PrivateRoute';
 
 import MyOrders from './pages/MyOredrs/MyOrders';
 import VerifyPaymentPage from './pages/VerifyPaymentPage/VerifyPaymentPage';
+import TableBooking from './pages/TableBooking/TableBooking';
+import MyBookings from './pages/MyBookings/MyBookings';
 
 function App() {
   return (
@@ -22,6 +24,11 @@ function App() {
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/menu" element={<Menu />} />
+
+      <Route
+        path="/book-table"
+        element={<PrivateRoute><TableBooking /></PrivateRoute>}
+      />
 
       {/* Payment verification */}
       <Route path="/myorder/verify" element={<VerifyPaymentPage />} />
@@ -40,6 +47,10 @@ function App() {
       <Route
         path="/myorder"
         element={<PrivateRoute><MyOrders /></PrivateRoute>}
+      />
+      <Route
+        path="/my-bookings"
+        element={<PrivateRoute><MyBookings /></PrivateRoute>}
       />
     </Routes>
   );

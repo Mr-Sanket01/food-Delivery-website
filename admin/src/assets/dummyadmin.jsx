@@ -1,7 +1,7 @@
 import {
     FiPlusCircle,
     FiList,
-    FiPackage,FiTruck, FiCheckCircle, FiClock,
+    FiPackage, FiTruck, FiCheckCircle, FiClock, FiCalendar,
 } from 'react-icons/fi';
 
 
@@ -9,6 +9,7 @@ export const navLinks = [
     { name: 'Add Items', href: '/', icon: <FiPlusCircle /> },
     { name: 'List Items', href: '/list', icon: <FiList /> },
     { name: 'Orders', href: '/orders', icon: <FiPackage /> },
+    { name: 'Bookings', href: '/bookings', icon: <FiCalendar /> },
 ];
 
 

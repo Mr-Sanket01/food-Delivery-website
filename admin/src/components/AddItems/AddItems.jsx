@@ -19,7 +19,7 @@ const AddItems = () => {
     preview: ''
   });
   const [categories] = useState([
-    'Breakfast', 'Lunch', 'Dinner', 'Mexican', 'Italian', 'Desserts', 'Drinks'
+    'Breakfast', 'Lunch', 'Dinner', 'Indian', 'Mexican', 'Italian', 'Desserts', 'Drinks'
   ]);
   const [hoverRating, setHoverRating] = useState(0);
 
