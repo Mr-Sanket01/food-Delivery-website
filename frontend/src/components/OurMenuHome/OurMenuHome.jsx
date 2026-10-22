@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../../CartContext/CartContext';
 import { FaMinus, FaPlus } from 'react-icons/fa';
 import './Omh.css';
+import { API_BASE_URL } from '../../config.js';
 
 const categories = ['Breakfast', 'Lunch', 'Dinner', 'Indian', 'Mexican', 'Italian', 'Desserts', 'Drinks'];
 
@@ -15,7 +16,7 @@ const OurMenuHome = () => {
   const cartItems = rawCart.filter(ci => ci.item);
 
   useEffect(() => {
-    axios.get('http://localhost:4000/api/items')
+    axios.get(`${API_BASE_URL}/api/items`)
       .then(res => {
         const grouped = res.data.reduce((acc, item) => {
           acc[item.category] = acc[item.category] || [];

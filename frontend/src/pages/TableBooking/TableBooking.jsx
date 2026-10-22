@@ -3,6 +3,7 @@ import axios from 'axios';
 import { FiCalendar, FiClock, FiUsers, FiPhone, FiMail, FiUser, FiMessageSquare, FiCheckCircle } from 'react-icons/fi';
 import Navbar from '../../components/Navbar/Navbar';
 import Footer from '../../components/Footer/Footer';
+import { API_BASE_URL } from '../../config.js';
 
 const getToday = () => new Date().toLocaleDateString('en-CA');
 
@@ -42,7 +43,7 @@ const TableBooking = () => {
     setMessage({ type: '', text: '' });
 
     try {
-      const response = await axios.post('http://localhost:4000/api/bookings', form, {
+      const response = await axios.post(`${API_BASE_URL}/api/bookings`, form, {
         headers: { Authorization: `Bearer ${localStorage.getItem('authToken')}` },
       });
       setMessage({ type: 'success', text: response.data.message });

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useCart } from '../../CartContext/CartContext';
+import { API_BASE_URL } from '../../config.js';
 
 const VerifyPaymentPage = () => {
     const { clearCart } = useCart();
@@ -30,7 +31,7 @@ const VerifyPaymentPage = () => {
         }
 
         // Stripe says success=true & we have a session_id:
-        axios.get('http://localhost:4000/api/orders/confirm', {
+        axios.get(`${API_BASE_URL}/api/orders/confirm`, {
             params: { session_id },
             headers: authHeaders
         })

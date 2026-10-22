@@ -3,6 +3,7 @@ import axios from 'axios';
 import { FiCalendar, FiCheck, FiClock, FiMail, FiPhone, FiUser, FiUsers, FiX, FiTrash2 } from 'react-icons/fi';
 import AdminNavbar from '../Navbar/Navbar';
 import { layoutClasses, tableClasses } from '../../assets/dummyadmin';
+import { API_BASE_URL } from '../../config.js';
 
 const bookingStatus = {
   pending: 'border-amber-400/30 bg-amber-500/15 text-amber-300',
@@ -29,7 +30,7 @@ const Bookings = () => {
   const loadBookings = async () => {
     setLoading(true);
     try {
-      const response = await axios.get('http://localhost:4000/api/bookings/getall', {
+      const response = await axios.get(`${API_BASE_URL}/api/bookings/getall`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       setBookings(response.data);
@@ -46,7 +47,7 @@ const Bookings = () => {
   const updateStatus = async (id, status) => {
     setUpdatingId(id);
     try {
-      const response = await axios.put(`http://localhost:4000/api/bookings/getall/${id}`, { status }, {
+      const response = await axios.put(`${API_BASE_URL}/api/bookings/getall/${id}`, { status }, {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       setBookings((current) => current.map((booking) => booking._id === id ? response.data.booking : booking));
@@ -62,7 +63,7 @@ const Bookings = () => {
     if (!window.confirm('Delete this booking from history?')) return;
     setDeletingId(id);
     try {
-      await axios.delete(`http://localhost:4000/api/bookings/getall/${id}`, {
+      await axios.delete(`${API_BASE_URL}/api/bookings/getall/${id}`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       setBookings((current) => current.filter((booking) => booking._id !== id));
@@ -80,7 +81,7 @@ const Bookings = () => {
     if (!window.confirm(`Delete all ${inactiveCount} cancelled and declined bookings from history?`)) return;
     setClearingHistory(true);
     try {
-      await axios.delete('http://localhost:4000/api/bookings/getall/clear-history', {
+      await axios.delete(`${API_BASE_URL}/api/bookings/getall/clear-history`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       setBookings((current) => current.filter((booking) => !['cancelled', 'declined'].includes(booking.status)));

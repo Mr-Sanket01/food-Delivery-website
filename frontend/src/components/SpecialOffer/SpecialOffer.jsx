@@ -4,6 +4,7 @@ import { FaStar, FaHeart, FaPlus, FaFire } from 'react-icons/fa';
 import { HiMinus, HiPlus } from 'react-icons/hi';
 import { useCart } from '../../CartContext/CartContext';
 import FloatingParticle from '../FloatingParticle/FloatingParticle';
+import { API_BASE_URL } from '../../config.js';
 
 const SpecialOffer = () => {
   const [showAll, setShowAll] = useState(false);
@@ -17,7 +18,7 @@ const SpecialOffer = () => {
   // Fetch menu items
   useEffect(() => {
     axios
-      .get('http://localhost:4000/api/items')
+      .get(`${API_BASE_URL}/api/items`)
       .then(res => setItems(res.data.items ?? res.data))
       .catch(err => console.error(err));
   }, []);

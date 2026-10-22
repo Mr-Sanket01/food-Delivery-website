@@ -1,10 +1,18 @@
 import dns from "dns";
 import mongoose from "mongoose";
 
-dns.setServers(["1.1.1.1"]);
+try {
+    dns.setServers(["8.8.8.8", "1.1.1.1"]);
+} catch (e) {
+    // dns.setServers may fail in constrained container environments
+}
 
 export const connectDB = async () => {
-    const mongoUri = process.env.MONGODB_URI || 'mongodb+srv://sanketjadhavxuse2007_db_user:pjI6t2H4SrvhFv00@cluster0.rkxqti0.mongodb.net/FoodFrenzy';
+    const mongoUri = process.env.MONGODB_URI;
+    if (!mongoUri) {
+        console.error('CRITICAL: MONGODB_URI environment variable is not defined!');
+        return;
+    }
     try {
         await mongoose.connect(mongoUri);
         console.log('DB CONNECTED');

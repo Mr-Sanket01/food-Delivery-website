@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useCart } from '../../CartContext/CartContext';
 import { FaMinus, FaPlus, FaSearch, FaTimes } from 'react-icons/fa';
 import './Om.css';
+import { API_BASE_URL } from '../../config.js';
 
 const categories = ['Breakfast', 'Lunch', 'Dinner', 'Indian', 'Mexican', 'Italian', 'Desserts', 'Drinks'];
 
@@ -19,7 +20,7 @@ const OurMenu = () => {
   useEffect(() => {
     const fetchMenu = async () => {
       try {
-        const res = await axios.get('http://localhost:4000/api/items');
+        const res = await axios.get(`${API_BASE_URL}/api/items`);
         const byCategory = res.data.reduce((acc, item) => {
           const cat = item.category || 'Uncategorized';
           acc[cat] = acc[cat] || [];

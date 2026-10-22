@@ -5,6 +5,7 @@ import { FiUpload, FiHeart, FiStar } from 'react-icons/fi';
 import { FaRupeeSign } from 'react-icons/fa';
 import AdminNavbar from '../Navbar/Navbar';
 import { styles } from '../../assets/dummyadmin';
+import { API_BASE_URL } from '../../config.js';
 
 const AddItems = () => {
   const [formData, setFormData] = useState({
@@ -54,7 +55,7 @@ const AddItems = () => {
         payload.append(key, val);
       });
       const res = await axios.post(
-        'http://localhost:4000/api/items',
+        `${API_BASE_URL}/api/items`,
         payload,
         { headers: { 'Content-Type': 'multipart/form-data' } }
       );

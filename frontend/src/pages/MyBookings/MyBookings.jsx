@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { FiArrowLeft, FiCalendar, FiClock, FiUsers, FiPhone, FiMail, FiXCircle, FiCheckCircle, FiAlertCircle, FiTrash2 } from 'react-icons/fi';
 import Navbar from '../../components/Navbar/Navbar';
 import Footer from '../../components/Footer/Footer';
+import { API_BASE_URL } from '../../config.js';
 
 const statusDetails = {
   pending: { label: 'Awaiting approval', className: 'bg-amber-500/15 text-amber-300 border-amber-400/30', icon: FiAlertCircle },
@@ -22,7 +23,7 @@ const MyBookings = () => {
   const loadBookings = async () => {
     setLoading(true);
     try {
-      const response = await axios.get('http://localhost:4000/api/bookings', {
+      const response = await axios.get(`${API_BASE_URL}/api/bookings`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('authToken')}` },
       });
       setBookings(response.data);
@@ -40,7 +41,7 @@ const MyBookings = () => {
     if (!window.confirm('Cancel this table booking?')) return;
     setCancellingId(id);
     try {
-      const response = await axios.put(`http://localhost:4000/api/bookings/${id}/cancel`, {}, {
+      const response = await axios.put(`${API_BASE_URL}/api/bookings/${id}/cancel`, {}, {
         headers: { Authorization: `Bearer ${localStorage.getItem('authToken')}` },
       });
       setBookings((current) => current.map((booking) => booking._id === id ? response.data.booking : booking));
@@ -55,7 +56,7 @@ const MyBookings = () => {
     if (!window.confirm('Delete this booking from your history?')) return;
     setDeletingId(id);
     try {
-      await axios.delete(`http://localhost:4000/api/bookings/${id}`, {
+      await axios.delete(`${API_BASE_URL}/api/bookings/${id}`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('authToken')}` },
       });
       setBookings((current) => current.filter((booking) => booking._id !== id));

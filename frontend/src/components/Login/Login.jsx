@@ -12,8 +12,9 @@ import {
   FaCheckCircle,
 } from 'react-icons/fa';
 import { inputBase, iconClass } from '../../assets/dummydata';
+import { API_BASE_URL } from '../../config.js';
 
-const url = 'http://localhost:4000'
+const url = API_BASE_URL;
 
 const Login = ({ onLoginSuccess, onClose }) => {
   const [formData, setFormData] = useState({
