@@ -1,12 +1,55 @@
-# React + Vite
+# FoodieFrenzy - Admin Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The restaurant management portal for **FoodieFrenzy**, built with **React 19**, **Vite**, and **Tailwind CSS v4**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## Expanding the ESLint configuration
+- **Add Food Items**: Add new menu items with image uploads, categories, pricing, ratings, and descriptions.
+- **Manage Menu**: View the full menu item catalog with one-click deletion.
+- **Order Management**: Monitor live customer orders, view delivery addresses, customer contact info, and update order statuses (*Food Processing*, *Out for Delivery*, *Delivered*).
+- **Table Booking Management**: Review customer dining reservations, approve or decline requests with notes, and clear reservation history.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Tech Stack
+
+- **Framework**: React 19 + Vite
+- **Styling**: Tailwind CSS v4
+- **Routing**: React Router DOM v7
+- **Icons**: React Icons
+- **HTTP Client**: Axios
+
+---
+
+## Getting Started
+
+### 1. Install Dependencies
+
+```bash
+npm install
+```
+
+### 2. Start the Development Server
+
+```bash
+npm run dev
+```
+
+The application will launch on [http://localhost:5174](http://localhost:5174) (or next available port).
+
+> **Note**: Ensure the backend server is running on `http://localhost:4000` to process menu updates and fetch order/booking records.
+
+### 3. Build for Production
+
+```bash
+npm run build
+```
+
+The production bundle will be output to the `dist/` folder.
+
+### 4. Other Available Scripts
+
+- `npm run preview`: Previews the production build locally.
+- `npm run lint`: Runs ESLint checks across the admin codebase.
